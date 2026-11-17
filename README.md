@@ -1,6 +1,8 @@
 # Buzzwiser v3 ESP hub
 
-A two-layer ESP32 carrier for a solar-powered hive monitor. It charges and protects a single lithium-ion cell, powers an HX711 and GPS breakout, and carries a Sensirion SHT35A humidity and temperature sensor. Revision A reconstructs the supplied EasyEDA drawing and adds a fixed 3.3 V converter. The PCB measures **100.00 × 96.00 mm**.
+The one-sheet KiCad drawing follows the supplied EasyEDA image, including its wiring and pin assignments. [View the source schematic](docs/as-drawn/AsDrawn.pdf) or [open the editable drawing](docs/as-drawn/AsDrawn.kicad_pro).
+
+The routed **Revision A** PCB is a 100.00 × 96.00 mm two-layer ESP32 carrier for a solar-powered hive monitor. It adds a 3.3 V regulator and revises the battery-sense, charging and protection circuits. The manufacturing and assembly files correspond to this revision. [Design changes](docs/design-notes.md)
 
 ![Component-side fabrication artwork showing the controller sockets, terminal blocks and sensor headers](docs/pcb-top.png)
 
@@ -8,9 +10,9 @@ A two-layer ESP32 carrier for a solar-powered hive monitor. It charges and prote
 
 | Use | File |
 | --- | --- |
-| Open the editable KiCad 10 project | [Buzzwiser.kicad_pro](hardware/Buzzwiser.kicad_pro) |
-| Read the four-sheet schematic | [Schematic PDF](docs/schematic.pdf) |
-| Order bare PCBs | [Gerbers and Excellon drills](fabrication/Buzzwiser-RevA-Gerbers.zip) |
+| Open the editable Revision A PCB project | [Buzzwiser.kicad_pro](hardware/Buzzwiser.kicad_pro) |
+| Read the four-sheet Revision A schematic | [Schematic PDF](docs/schematic.pdf) |
+| Order Revision A bare PCBs | [Gerbers and Excellon drills](fabrication/Buzzwiser-RevA-Gerbers.zip) |
 | Print the assembly side and both copper layers at actual size | [1:1 board print](docs/board-print-1to1.pdf) |
 | Order and assemble parts | [Bill of materials](assembly/BOM.csv) and [top SMT positions](assembly/positions-top.csv) |
 | Connect modules or write firmware | [Header and GPIO assignments](docs/connections.md) |

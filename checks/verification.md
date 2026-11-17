@@ -2,6 +2,7 @@
 
 | Check | Result |
 | --- | --- |
+| One-sheet source transcription | All 247 pins across 66 components matched the source pin table in a KiCad XML netlist comparison, including named nets, internal connections and open pins. |
 | KiCad 10.0.8 electrical rules | 0 errors, 0 warnings on four schematic sheets |
 | KiCad PCB design rules, with zone refill | 0 violations and 0 unconnected pads |
 | Schematic-to-PCB parity | 0 footprint or connectivity discrepancies |

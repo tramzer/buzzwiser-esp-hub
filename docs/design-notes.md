@@ -1,6 +1,6 @@
 # Reconstruction notes
 
-The supplied image is the electrical reference. Board outline, component positions, connector series, row spacing, copper routing and mechanical hole positions were selected for this carrier. The source drawing names the board “Buzzwiser v3”. Revision A identifies this KiCad reconstruction. The [as-drawn KiCad schematic](as-drawn/AsDrawn.kicad_sch) preserves the source connections, including the open VIN-to-VOUT path and the GPIO39 assignment. It has no footprint assignments. The matching source symbol library is beside it. The [original image](reference-easyeda.jpg) and [revision A reference-to-pad map](../assembly/pin-map.csv) are also included.
+The supplied image is the electrical reference. Board outline, component positions, connector series, row spacing, copper routing and mechanical hole positions were selected for this carrier. The source drawing names the board “Buzzwiser v3”. Revision A identifies this KiCad reconstruction. The [as-drawn KiCad schematic](as-drawn/AsDrawn.kicad_sch) preserves the source connections, including the open VIN-to-VOUT path and the GPIO39 assignment. It has no footprint assignments. The [one-page A4 print](as-drawn/AsDrawn.pdf) follows the arrangement of the photographed sheet. The [KiCad source project](as-drawn/AsDrawn.kicad_pro), drawing sheet and source symbol library are beside it. The [original image](reference-easyeda.jpg) and [revision A reference-to-pad map](../assembly/pin-map.csv) are also included.
 
 | Source feature | Revision A implementation |
 | --- | --- |

@@ -19,6 +19,8 @@ Read the table looking at the component side of the carrier. The square pad mark
 
 J15 has four rows. From the antenna end toward the terminal blocks, their signal pins are D25, D26, D27 and D14. Across a row, left to right, the pins are signal, switched 3V3 and GND. J16 uses the same column arrangement with D15 and D2. Its center column is always-on VOUT. Use 3.3 V peripherals throughout. For J10, connect the GPS transmitter to GPSRX and its receiver to GPSTX. Confirm the GPS breakout supports 3.3 V on its supply input.
 
+For the included firmware, J10 supplies GPS power and J9 pin 2 receives GPS TX by default. J9 pin 3 transmits the readings to a 3.3 V serial adapter. [Wiring diagram and flashing steps](../firmware/README.md)
+
 ## Controller signals
 
 | GPIO | Carrier net | Function |

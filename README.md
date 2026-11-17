@@ -15,7 +15,9 @@ The routed **Revision A** PCB is a 100.00 × 96.00 mm two-layer ESP32 carrier fo
 | Order Revision A bare PCBs | [Gerbers and Excellon drills](fabrication/Buzzwiser-RevA-Gerbers.zip) |
 | Print the assembly side and both copper layers at actual size | [1:1 board print](docs/board-print-1to1.pdf) |
 | Order and assemble parts | [Bill of materials](assembly/BOM.csv) and [top SMT positions](assembly/positions-top.csv) |
-| Connect modules or write firmware | [Header and GPIO assignments](docs/connections.md) |
+| Upload this project to GitHub | [Step-by-step upload guide](docs/upload-to-github.md) |
+| Run the ESP32 and sensors | [Flash, wiring and calibration guide](firmware/README.md) and [Arduino sketch](firmware/BuzzwiserHub/BuzzwiserHub.ino) |
+| Look up connector pin numbers | [Header and GPIO assignments](docs/connections.md) |
 | Compare against the original | [As-drawn KiCad schematic](docs/as-drawn/AsDrawn.kicad_sch), [source image](docs/reference-easyeda.jpg), [design changes](docs/design-notes.md) and [pin-by-pin map](assembly/pin-map.csv) |
 | Review the release checks | [Verification](checks/verification.md) |
 
@@ -41,4 +43,4 @@ Open the project with KiCad 10 and its standard symbol and footprint libraries. 
 python3 tools/export_fabrication.py
 ```
 
-Set `KICAD_CLI` if the executable is outside the usual path. The project also opens directly from an extracted repository ZIP. To put this revision on GitHub, add the extracted contents to the desired repository with the hardware, assembly, fabrication, docs, checks and tools directories together.
+Set `KICAD_CLI` if the executable is outside the usual path. The project also opens directly from an extracted repository ZIP. [Upload the complete project to GitHub](docs/upload-to-github.md) for access from another device.

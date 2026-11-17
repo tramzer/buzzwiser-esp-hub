@@ -20,6 +20,7 @@ The routed **Revision A** PCB is a 100.00 × 96.00 mm two-layer ESP32 carrier fo
 | Look up connector pin numbers | [Header and GPIO assignments](docs/connections.md) |
 | Compare against the original | [As-drawn KiCad schematic](docs/as-drawn/AsDrawn.kicad_sch), [source image](docs/reference-easyeda.jpg), [design changes](docs/design-notes.md) and [pin-by-pin map](assembly/pin-map.csv) |
 | Review the release checks | [Verification](checks/verification.md) |
+| Review the firmware corrections and repeat the tests | [2026-11-17 review](checks/review-2026-11-17.md) and [test instructions](firmware/README.md#6-repeat-the-software-checks) |
 
 ## PCB order
 

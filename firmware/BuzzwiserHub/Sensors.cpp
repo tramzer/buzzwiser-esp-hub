@@ -81,6 +81,10 @@ void beginSensors() {
   if (settings::loadCellEnabled) {
     pinMode(pins::loadData, INPUT);  // GPIO35 has no internal pull-up.
     pinMode(pins::loadClock, OUTPUT);
+    // EN can reset the ESP32 while the HX711 stays powered, even mid-transfer.
+    // A >60 us high pulse resets its serial state and restores channel A/gain 128.
+    digitalWrite(pins::loadClock, HIGH);
+    delayMicroseconds(80);
     digitalWrite(pins::loadClock, LOW);
   }
   analogReadResolution(12);

@@ -11,7 +11,10 @@
 TinyGPSPlus gps;
 TinyGPSCustom gpRmcStatus(gps, "GPRMC", 2);
 TinyGPSCustom gnRmcStatus(gps, "GNRMC", 2);
+TinyGPSCustom gpGgaQuality(gps, "GPGGA", 6);
+TinyGPSCustom gnGgaQuality(gps, "GNGGA", 6);
 bool receivedNmea = false;
+bool gpsHasFix = false;
 uint32_t lastNmeaMs = 0;
 uint32_t lastReportMs = 0;
 
@@ -20,11 +23,24 @@ void sendLine(const String& line) {
   if (!settings::gpsUsesJ10Data) Serial.println(line);  // USB, module off carrier.
 }
 
+void updateGpsFix(TinyGPSCustom& field, bool isRmc) {
+  if (!field.isUpdated()) return;
+  const char* value = field.value();  // Consume this sentence's update exactly once.
+  gpsHasFix = isRmc ? strcmp(value, "A") == 0
+                    : value[0] >= '1' && value[0] <= '8' && value[1] == '\0';
+}
+
 void pollGps() {
   while (Serial2.available()) {
     if (gps.encode(static_cast<char>(Serial2.read()))) {
       receivedNmea = true;
       lastNmeaMs = millis();
+      // Consume statuses in wire order. Several sentences can share one millis()
+      // value; comparing their ages cannot reliably identify the latest status.
+      updateGpsFix(gpRmcStatus, true);
+      updateGpsFix(gnRmcStatus, true);
+      updateGpsFix(gpGgaQuality, false);
+      updateGpsFix(gnGgaQuality, false);
     }
   }
 }
@@ -32,12 +48,9 @@ void pollGps() {
 const char* gpsState() {
   constexpr uint32_t freshMs = 3000;
   if (!receivedNmea || millis() - lastNmeaMs > freshMs) return "no_nmea";
-  if (!gps.location.isValid() || gps.location.age() > freshMs) return "no_fix";
-
-  // An invalid RMC sentence withdraws a fix immediately, even if the old coordinates
-  // are still in the decoder. Receivers that emit only GGA use the location age.
-  TinyGPSCustom& status = gpRmcStatus.age() <= gnRmcStatus.age() ? gpRmcStatus : gnRmcStatus;
-  if (status.isValid() && status.age() <= freshMs && status.value()[0] != 'A') return "no_fix";
+  // TinyGPSPlus retains the last coordinates when RMC is void or GGA quality is 0.
+  // Fresh coordinates alone therefore do not prove that the receiver still has a fix.
+  if (!gpsHasFix || !gps.location.isValid() || gps.location.age() > freshMs) return "no_fix";
   return "fix";
 }
 
@@ -77,6 +90,8 @@ void report() {
 void setup() {
   if (!settings::gpsUsesJ10Data) Serial.begin(115200);
   Serial2.setRxBufferSize(1024);
+  // Queue a complete report so 9600-baud transmission does not stall sampling.
+  Serial2.setTxBufferSize(512);
   Serial2.begin(settings::gpsBaud, SERIAL_8N1, pins::gpsRx, pins::telemetryTx);
   pinMode(pins::pause, INPUT_PULLUP);
   beginSensors();

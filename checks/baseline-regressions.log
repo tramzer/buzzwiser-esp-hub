@@ -1,0 +1,12 @@
+Captured 2026-11-17; task-local toolchain paths normalized.
+
+default: FAIL gps_gga_loss: no_fix
+
+default: FAIL gps_sentence_order: no_fix
+
+default: FAIL gps_checksum: no_fix
+
+default: FAIL hx_reset: HX711 must reset its serial/gain state after an ESP32-only restart
+
+default: 12/16 native cases passed
+FAILED: 4/16 native cases

@@ -1,5 +1,15 @@
 # Verification
 
+## Current recheck - 2026-11-17
+
+The corrected firmware, test cases, toolchain versions, build results, and physical validation limits are documented in the [dated review](review-2026-11-17.md). All four corrected ESP32 configurations compile successfully, and the corrected code passes 64 native cases across those settings variants. KiCad 10.0.8 again reported zero ERC, DRC, unconnected-pad, or schematic-parity issues, and the complete fabrication exporter ran successfully. The package includes fresh rule reports and regenerated CAM outputs; CAM content differs from the supplied release only in creation timestamps.
+
+Use the [repeatable software checks](../firmware/README.md#6-repeat-the-software-checks) for this package. The native tests simulate hardware drivers; physical operation still needs a populated board.
+
+## Original release record - 2026-11-12
+
+The table below preserves the incoming release's verification record. For tests independently repeated in this review and the corrected firmware's sizes, use the dated review above. The original source-transcription, Gerber-pad, and individual drill-coordinate comparisons below were not repeated separately.
+
 | Check | Result |
 | --- | --- |
 | One-sheet source transcription | All 247 pins across 66 components matched the source pin table in a KiCad XML netlist comparison, including named nets, internal connections and open pins. |

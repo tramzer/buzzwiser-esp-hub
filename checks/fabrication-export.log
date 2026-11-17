@@ -1,0 +1,25 @@
+Captured 2026-11-17; temporary staging paths normalized.
+
+Fontconfig error: Cannot load default config file: No such file: (null)
+Found 0 violations
+Saved ERC Report to $STAGE/electrical-rules.rpt
+Fontconfig error: Cannot load default config file: No such file: (null)
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to $STAGE/board-rules.rpt
+Plotted to '$STAGE/gerbers/Buzzwiser-F_Cu.gbr'.
+Plotted to '$STAGE/gerbers/Buzzwiser-B_Cu.gbr'.
+Plotted to '$STAGE/gerbers/Buzzwiser-F_Paste.gbr'.
+Plotted to '$STAGE/gerbers/Buzzwiser-B_Paste.gbr'.
+Plotted to '$STAGE/gerbers/Buzzwiser-F_Silkscreen.gbr'.
+Plotted to '$STAGE/gerbers/Buzzwiser-B_Silkscreen.gbr'.
+Plotted to '$STAGE/gerbers/Buzzwiser-F_Mask.gbr'.
+Plotted to '$STAGE/gerbers/Buzzwiser-B_Mask.gbr'.
+Plotted to '$STAGE/gerbers/Buzzwiser-Edge_Cuts.gbr'.
+Created file '$STAGE/gerbers/Buzzwiser-PTH.drl'
+Created file '$STAGE/gerbers/Buzzwiser-NPTH.drl'
+Done.
+Successfully created IPC-D-356 file
+Wrote position data to '$STAGE/positions-top.csv'.
+Wrote board statistics to '$STAGE/stats.json'.

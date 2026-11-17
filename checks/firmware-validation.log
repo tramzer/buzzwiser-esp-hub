@@ -1,0 +1,47 @@
+Captured 2026-11-17; task-local toolchain paths normalized.
+
+default: 16/16 native cases passed
+ESP32 build: default
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp: In member function 'bool TinyGPSPlus::encode(char)':
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:63:12: warning: this statement may fall through [-Wimplicit-fallthrough=]
+   63 |     parity ^= (uint8_t)c;
+      |     ~~~~~~~^~~~~~~~~~~~~
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:64:3: note: here
+   64 |   case '\r':
+      |   ^~~~
+Sketch uses 317824 bytes (24%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 24348 bytes (7%) of dynamic memory, leaving 303332 bytes for local variables. Maximum is 327680 bytes.
+mic_left_calibrated: 16/16 native cases passed
+ESP32 build: mic_left_calibrated
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp: In member function 'bool TinyGPSPlus::encode(char)':
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:63:12: warning: this statement may fall through [-Wimplicit-fallthrough=]
+   63 |     parity ^= (uint8_t)c;
+      |     ~~~~~~~^~~~~~~~~~~~~
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:64:3: note: here
+   64 |   case '\r':
+      |   ^~~~
+Sketch uses 338856 bytes (25%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 24444 bytes (7%) of dynamic memory, leaving 303236 bytes for local variables. Maximum is 327680 bytes.
+mic_right_j10_source: 16/16 native cases passed
+ESP32 build: mic_right_j10_source
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp: In member function 'bool TinyGPSPlus::encode(char)':
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:63:12: warning: this statement may fall through [-Wimplicit-fallthrough=]
+   63 |     parity ^= (uint8_t)c;
+      |     ~~~~~~~^~~~~~~~~~~~~
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:64:3: note: here
+   64 |   case '\r':
+      |   ^~~~
+Sketch uses 338724 bytes (25%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 24444 bytes (7%) of dynamic memory, leaving 303236 bytes for local variables. Maximum is 327680 bytes.
+load_disabled: 16/16 native cases passed
+ESP32 build: load_disabled
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp: In member function 'bool TinyGPSPlus::encode(char)':
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:63:12: warning: this statement may fall through [-Wimplicit-fallthrough=]
+   63 |     parity ^= (uint8_t)c;
+      |     ~~~~~~~^~~~~~~~~~~~~
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:64:3: note: here
+   64 |   case '\r':
+      |   ^~~~
+Sketch uses 317408 bytes (24%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 24332 bytes (7%) of dynamic memory, leaving 303348 bytes for local variables. Maximum is 327680 bytes.
+PASS: 64/64 native cases; JSON records parsed successfully

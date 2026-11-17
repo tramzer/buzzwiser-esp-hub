@@ -1,0 +1,11 @@
+Captured 2026-11-17; task-local toolchain paths normalized.
+
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp: In member function 'bool TinyGPSPlus::encode(char)':
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:63:12: warning: this statement may fall through [-Wimplicit-fallthrough=]
+   63 |     parity ^= (uint8_t)c;
+      |     ~~~~~~~^~~~~~~~~~~~~
+$ARDUINO_WORKSPACE/user/libraries/TinyGPSPlus/src/TinyGPS++.cpp:64:3: note: here
+   64 |   case '\r':
+      |   ^~~~
+Sketch uses 317688 bytes (24%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 24244 bytes (7%) of dynamic memory, leaving 303436 bytes for local variables. Maximum is 327680 bytes.

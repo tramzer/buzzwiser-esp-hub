@@ -31,13 +31,13 @@ Use a **3.3 V logic USB-to-UART adapter** plugged into your computer. The carrie
 | J9 pin 3 (TX2, GPIO17) | RX |
 | J9 pin 4 (GND) | GND |
 
-A record contains `temperature_c`, `humidity_pct`, `battery_v`, `solar_v`, `hx711_counts`, `mass_kg`, `gps`, `latitude_deg`, `longitude_deg` and `mic_rms_fs`. Missing or disabled measurements appear as `null`. Voltage readings are estimates from the resistor dividers. Compare them to a meter at the board for your first setup. [Espressif ADC measurements](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html)
+A record contains `temperature_c`, `humidity_pct`, `battery_v`, `solar_v`, `hx711_counts`, `mass_kg`, `gps`, `latitude_deg`, `longitude_deg` and `mic_rms_fs`. Disabled measurements and detected read failures appear as `null`. Unconnected ADC inputs can float, and an active I²S receiver cannot prove that a microphone is connected. Voltage readings are estimates from the resistor dividers. Compare them to a meter at the board for your first setup. Reports use a 512-byte transmit buffer to keep the slow serial link from holding up sensor polling. [Espressif ADC measurements](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html)
 
 ## 4. Connect each sensor
 
 **Temperature and humidity.** U3 is already on the carrier. GPIO13 enables its supply, and the sketch reads I²C address `0x44` using SDA on GPIO21 and SCL on GPIO22. If both readings stay `null`, check for 3.3 V between J7 pins 1 and 2, then check the I²C solder joints. The sketch retries the sensor each reporting interval. [Sensirion SHT3xA data sheet](https://sensirion.com/media/documents/68C84E66/63A5A3C9/Datasheet_SHT3xA_DIS.pdf)
 
-**Load cell.** Use a 3.3 V-compatible HX711 breakout and connect the load cell's excitation pair to E+/E− and signal pair to A+/A− according to the cell's data sheet. Wire the breakout to J11 as shown. The sketch averages valid channel A readings at gain 128 over each report interval. GPIO35 has no internal pull-up. For repeatable unplugged-module detection, a 10 kΩ pull-up between J11 pins 2 and 4 gives the data pin a defined idle level. If no load cell is fitted, you can set `loadCellEnabled = false`. [AVIA HX711 data sheet](https://cdn.sparkfun.com/assets/b/f/5/a/e/hx711F_EN.pdf)
+**Load cell.** Use a 3.3 V-compatible HX711 breakout and connect the load cell's excitation pair to E+/E− and signal pair to A+/A− according to the cell's data sheet. Wire the breakout to J11 as shown. The sketch resets the HX711 at startup with an 80 µs high clock pulse, then averages valid channel A readings at gain 128 over each report interval. This also restores the converter's serial state when only the ESP32 has restarted. GPIO35 has no internal pull-up. For repeatable unplugged-module detection, a 10 kΩ pull-up between J11 pins 2 and 4 gives the data pin a defined idle level. If no load cell is fitted, you can set `loadCellEnabled = false`. [AVIA HX711 data sheet](https://cdn.sparkfun.com/assets/b/f/5/a/e/hx711F_EN.pdf)
 
 | J11 | HX711 breakout |
 | --- | --- |
@@ -58,7 +58,7 @@ J9 pin 3  TX2/GPIO17 ─► USB-to-UART adapter RX
 J9 pin 4  GND        ── USB-to-UART adapter GND
 ```
 
-Give the GPS antenna a clear view of the sky. `no_nmea` means the ESP32 has received no recent checksum-valid sentence. Check GPS TX, ground and baud first. `no_fix` means sentences are arriving but usable coordinates are unavailable. `fix` includes recent latitude and longitude. If the receiver uses another baud rate, change `gpsBaud` in `Settings.h` and use the same baud on the J9 monitor.
+Give the GPS antenna a clear view of the sky. `no_nmea` means the ESP32 has received no checksum-valid sentence within three seconds. Check GPS TX, ground and baud first. `no_fix` means sentences are arriving but usable coordinates are unavailable. `fix` includes latitude and longitude updated within three seconds. The latest received GP/GN RMC status or GGA quality determines fix validity; an RMC void status or GGA quality of zero clears it immediately, and coordinates become `null`. If the receiver uses another baud rate, change `gpsBaud` in `Settings.h` and use the same baud on the J9 monitor.
 
 If your hardware already routes GPS TX through J10 pin 2, first verify that the USB-UART bridge's TX output is electrically isolated from GPIO3. Then set `gpsUsesJ10Data = true` and reflash. In this mode J9 pin 3 carries all application reports, and the board's USB console is disabled by the sketch. Use the default split wiring on the stock DevKitC when the bridge has not been isolated.
 
@@ -75,3 +75,26 @@ If your hardware already routes GPS TX through J10 pin 2, first verify that the 
 5. Remove the mass and check that the reading returns close to zero. Try a second known mass as an independent check.
 
 This is a local serial monitor for bringing up the hardware. Physical sensor accuracy, the GPS fix, and microphone operation require a populated board and peripherals.
+
+## 6. Repeat the software checks
+
+The checked package includes 16 host regression cases run across four configurations, plus a runner that can compile those configurations for the real ESP32. The runner changes settings only in temporary copies. It does not flash a board.
+
+From the repository root, with Arduino CLI and the versions listed in section 1 installed:
+
+```sh
+arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli lib install "Adafruit SHT31 Library@2.2.2" "Adafruit BusIO@1.17.4" "TinyGPSPlus@1.0.3"
+arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all firmware/BuzzwiserHub
+```
+
+To run all host cases and all four ESP32 builds together:
+
+```sh
+python3 tools/check_firmware.py --tinygps /path/to/Arduino/libraries/TinyGPSPlus/src --arduino-cli arduino-cli
+```
+
+Replace `/path/to/Arduino/libraries/TinyGPSPlus/src` with the actual installed library directory. Host tests require Python 3.9+ and a C++17 compiler such as Clang or GCC. They use the real TinyGPSPlus parser and the actual sketch and sensor code, with simulated hardware drivers. Address and undefined-behavior sanitizers are enabled by default; use `--no-sanitize` if the host compiler does not support them. Use `--cxx` to select a compiler, or `--config-file` for a separate Arduino CLI configuration. For board builds without host tests, use `--skip-native --arduino-cli arduino-cli` and omit `--tinygps`.
+
+See the [dated review](../checks/review-2026-11-17.md) for results and the limits of simulation.

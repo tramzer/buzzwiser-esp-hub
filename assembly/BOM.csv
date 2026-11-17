@@ -1,0 +1,37 @@
+References,Quantity,Population,Description,Manufacturer,Manufacturer part number,KiCad footprint,Mount,Assembly notes
+A1,1,Fit,ESP32-DevKitC-32E,Espressif,ESP32-DevKitC-32E,Buzzwiser:ESP32_DevKitC_38,THT / manual,Plug into two female socket strips. See separate socket line.
+A3,1,Fit,Pololu S7V8F3,Pololu,2122 (S7V8F3),Buzzwiser:Pololu_S7V8F3,THT / manual,"Use the supplied straight male pins. Components face up. Align VOUT, GND, VIN and SHDN with 3V3, G, IN and EN on the carrier."
+"C1, C3, C4, C5, C7, C9, C11, C13, C16",9,Fit,"100nF, 50 V X7R",Murata,GRM188R71H104KA93D,Capacitor_SMD:C_0603_1608Metric,SMD,
+"C2, C6, C8, C10, C12, C14, C15",7,Fit,"10uF, 16 V X5R",Murata,GRM21BR61C106KE15L,Capacitor_SMD:C_0805_2012Metric,SMD,
+D1,1,Fit,1N5819WS,Semiware,1N5819WS,Diode_SMD:D_SOD-323,SMD,"SOD-323, cathode mark toward VIN."
+D2,1,Fit,Red,Lite-On,LTST-C190KRKT,LED_SMD:LED_0603_1608Metric,SMD,Red charge indicator. Marked cathode is pad 1.
+D3,1,Fit,Blue,Lite-On,LTST-C190TBKT,LED_SMD:LED_0603_1608Metric,SMD,Blue standby indicator. Marked cathode is pad 1.
+J1,1,Fit,Solar input,Phoenix Contact,1715721,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT / manual,"Pin 1 GND, pin 2 regulated +5 V."
+J2,1,Fit,1S cell,Phoenix Contact,1715721,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT / manual,"Pin 1 cell negative, pin 2 cell positive."
+J7,1,Fit,I2C,Samtec,TSW-104-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,THT / manual,
+J8,1,Fit,UART0,Samtec,TSW-104-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,THT / manual,
+J9,1,Fit,UART2,Samtec,TSW-104-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,THT / manual,
+J10,1,Fit,GPS,Samtec,TSW-104-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,THT / manual,
+J11,1,Fit,HX711,Samtec,TSW-104-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,THT / manual,
+J12,1,Fit,Hive harness,JST,B7B-XH-A(LF)(SN),Connector_JST:JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical,THT / manual,
+J13,1,Fit,Button,Samtec,TSW-104-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,THT / manual,
+J14,1,Fit,Voltage test,Samtec,TSW-103-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,THT / manual,
+J15,1,Fit,GPIO bank 4x3,Samtec,HTSW-104-07-G-T,Buzzwiser:GPIO_4x3,THT / manual,
+J16,1,Fit,GPIO bank 2x3,Samtec,HTSW-102-07-G-T,Buzzwiser:GPIO_2x3,THT / manual,
+Q2,1,Fit,FS8205A,Fortune Semiconductor,FS8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,SMD,"4.4 x 3.0 mm TSSOP-8, 0.65 mm pitch."
+"Q3, Q4, Q5, Q7",4,Fit,DMG2305UXQ-7,Diodes Incorporated,DMG2305UXQ-7,Package_TO_SOT_SMD:SOT-23,SMD,
+Q6,1,Fit,2N7002,Nexperia,"2N7002,215",Package_TO_SOT_SMD:SOT-23,SMD,
+"R1, R2, R8, R9, R11, R13, R14, R15, R16",9,Fit,"10k ohm, 1%, 0603",Yageo,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,SMD,
+"R3, R4, R6",3,Fit,"1k ohm, 1%, 0603",Yageo,RC0603FR-071KL,Resistor_SMD:R_0603_1608Metric,SMD,
+R5,1,Fit,"100 ohm, 1%, 0603",Yageo,RC0603FR-07100RL,Resistor_SMD:R_0603_1608Metric,SMD,
+"R7, R10",2,Fit,"20k ohm, 1%, 0603",Yageo,RC0603FR-0720KL,Resistor_SMD:R_0603_1608Metric,SMD,
+R12,1,Fit,"100k ohm, 1%, 0603",Yageo,RC0603FR-07100KL,Resistor_SMD:R_0603_1608Metric,SMD,
+"TP1, TP2, TP3, TP4",4,Fit,Two-pin test header,Samtec,TSW-102-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,THT / manual,
+U1,1,Fit,TP4056,UMW,TP4056,Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm,SMD,"4.2 V ESOP-8 version, active-high CE at pin 8. Solder exposed pad 9 to ground."
+U2,1,Fit,DW01A-G,Fortune Semiconductor,DW01A-G,Package_TO_SOT_SMD:SOT-23-6,SMD,"SOT-23-6, verify Fortune pin assignment."
+U3,1,Fit,SHT35A-DIS-B,Sensirion,SHT35A-DIS-B2.5kS,Sensor_Humidity:Sensirion_DFN-8-1EP_2.5x2.5mm_P0.5mm_EP1.1x1.7mm,SMD,"Automotive A variant, package opening on top. Exposed pad to ground."
+A2,1,DNP,ESP32 DevKit V1 (30),DevKit V1 compatible,Verify physical module,Buzzwiser:ESP32_DevKit_V1_30,THT / manual,Alternative to A1. Source pin order and 25.40 mm row spacing required.
+"J17, J18",2,DNP,Optional 1x8 header,Samtec,TSW-108-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,THT / manual,All eight pads intentionally separate and unwired.
+Q1,1,DNP,FQP27P06,onsemi,FQP27P06,Package_TO_SOT_THT:TO-220-3_Vertical,THT / manual,Original TO-220 option. Fit Q7 in the standard build.
+A1 socket strips,2,Fit,"1x19 female socket, 2.54 mm",Samtec,SSQ-119-02-G-S,Within A1 footprint,THT / manual,Install two strips 25.40 mm apart. Insert the module after rail checks.
+A2 socket strips,2,DNP,"1x15 female socket, 2.54 mm",Samtec,SSQ-115-02-G-S,Within A2 footprint,THT / manual,For the alternate 30-pin module only.
